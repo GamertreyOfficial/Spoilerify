@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spoilerify :3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #0a1a2b; /* dark blue bg */
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  h1 {
+    color: #66ccff;
+    margin-bottom: 0.2rem;
+  }
+
+  p {
+    color: #a0c4ff;
+    margin-bottom: 1rem;
+  }
+
+  textarea {
+    width: 90%;
+    max-width: 500px;
+    height: 120px;
+    padding: 1rem;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: #12263e;
+    color: #e0e0e0;
+    resize: none;
+    transition: all 0.2s ease;
+  }
+
+  textarea:focus {
+    box-shadow: 0 0 10px #66ccff;
+  }
+
+  button {
+    padding: 0.6rem 1.5rem;
+    margin: 0.5rem 0.5rem 0 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+  }
+
+  #spoilerBtn {
+    background: #3399ff;
+    color: #fff;
+  }
+
+  #spoilerBtn:hover {
+    background: #66ccff;
+  }
+
+  #copyBtn {
+    background: #00cc99;
+    color: #fff;
+  }
+
+  #copyBtn:hover {
+    background: #33ffaa;
+  }
+
+  #output {
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #12263e;
+    padding: 1rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    min-height: 60px;
+    font-family: monospace;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+</style>
+</head>
+<body>
+<h1>Spoilerify :3</h1>
+<p>Type text below and spoilerize every letter :v</p>
+<textarea id="inputText" placeholder="type ur text here :3"></textarea>
+<br>
+<button id="spoilerBtn" onclick="spoilerify()">Spoilerify!</button>
+<button id="copyBtn" onclick="copyText()">Copy Text</button>
+
+<div id="output"></div>
+
+<script>
+function spoilerify() {
+  const text = document.getElementById('inputText').value;
+  const letters = text.split('');
+  const spoilered = letters.map(l => `||${l}||`).join('');
+  document.getElementById('output').textContent = spoilered;
+}
+
+function copyText() {
+  const output = document.getElementById('output');
+  if(output.textContent === "") return;
+  navigator.clipboard.writeText(output.textContent).then(() => {
+    alert('Copied to clipboard :3');
+  });
+}
+</script>
+</body>
+</html>
